@@ -1,2 +1,0 @@
-# Vanguardcore
-vanguardcore engine 

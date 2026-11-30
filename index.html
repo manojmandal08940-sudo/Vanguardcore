@@ -1,0 +1,1435 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vanguard Core — Nexus-X | One System. One Brand.</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Tailwind Custom Brand Design Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            deepSlate: '#0F172A',
+            electricCobalt: '#2563EB',
+            electricCobaltHover: '#1D4ED8',
+            cyanMint: '#06B6D4',
+            pureCloud: '#F8FAFC',
+            crispWhite: '#FFFFFF',
+            coolCharcoal: '#334155',
+            mistGray: '#94A3B8',
+            borderHairline: '#E2E8F0',
+          },
+          fontFamily: {
+            display: ['"Plus Jakarta Sans"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif'],
+          },
+          borderRadius: {
+            brand: '8px',
+            card: '12px',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #F8FAFC;
+      color: #334155;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    /* Subtle grid background for architectural clarity without visual clutter */
+    .bg-subtle-grid {
+      background-size: 32px 32px;
+      background-image: 
+        linear-gradient(to right, rgba(226, 232, 240, 0.55) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(226, 232, 240, 0.55) 1px, transparent 1px);
+    }
+
+    /* Custom scrollbar for terminal / copilot console */
+    .console-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .console-scroll::-webkit-scrollbar-track {
+      background: #0F172A;
+    }
+    .console-scroll::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 9999px;
+    }
+
+    /* Active Architecture Node Highlight */
+    .arch-node-active {
+      border-color: #2563EB !important;
+      background-color: #FFFFFF !important;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+  </style>
+</head>
+<body class="bg-pureCloud text-coolCharcoal selection:bg-electricCobalt selection:text-white">
+
+  <!-- Toast Notification Container (Replaces alert() cleanly) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- 1. TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-crispWhite/95 backdrop-blur-md border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <!-- Brand Mark -->
+      <a href="#" class="flex items-center gap-2.5 group focus:outline-none">
+        <div class="w-9 h-9 rounded-brand bg-deepSlate flex items-center justify-center border border-deepSlate group-hover:border-electricCobalt transition-colors">
+          <svg class="w-5 h-5 text-cyanMint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+            <line x1="12" y1="22" x2="12" y2="15.5"></line>
+            <polyline points="22 8.5 12 15.5 2 8.5"></polyline>
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-deepSlate text-base leading-none tracking-tight">
+            Vanguard Core <span class="text-electricCobalt font-semibold">// Nexus-X</span>
+          </span>
+          <span class="text-[11px] font-medium text-mistGray tracking-wide uppercase mt-0.5">
+            Unified Operating Spine
+          </span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-coolCharcoal">
+        <a href="#architecture" class="hover:text-electricCobalt transition-colors">Architecture</a>
+        <a href="#command-preview" class="hover:text-electricCobalt transition-colors">NexusUI &amp; Copilot</a>
+        <a href="#nebula-modules" class="hover:text-electricCobalt transition-colors">NebulaOS Modules</a>
+        <a href="#solopreneur-engine" class="hover:text-electricCobalt transition-colors">6-Step Engine</a>
+        <a href="#pricing" class="hover:text-electricCobalt transition-colors">Pricing</a>
+      </nav>
+
+      <!-- Primary Action + Mobile Menu Trigger -->
+      <div class="flex items-center gap-3">
+        <button
+          onclick="launchCommandFocus()"
+          class="inline-flex items-center gap-2 px-4 py-2.5 rounded-brand bg-electricCobalt hover:bg-electricCobaltHover text-white text-sm font-semibold transition-colors cursor-pointer"
+        >
+          <i data-lucide="terminal" class="w-4 h-4 stroke-[2]"></i>
+          <span>Launch Command Core</span>
+        </button>
+
+        <button
+          id="mobile-menu-btn"
+          onclick="toggleMobileMenu()"
+          aria-label="Toggle Menu"
+          class="md:hidden p-2.5 rounded-brand border border-borderHairline bg-crispWhite text-deepSlate hover:bg-pureCloud"
+        >
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-crispWhite border-b border-borderHairline px-4 pt-3 pb-5 space-y-2">
+      <a href="#architecture" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-brand text-sm font-medium text-deepSlate hover:bg-pureCloud">Architecture</a>
+      <a href="#command-preview" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-brand text-sm font-medium text-deepSlate hover:bg-pureCloud">NexusUI &amp; Copilot</a>
+      <a href="#nebula-modules" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-brand text-sm font-medium text-deepSlate hover:bg-pureCloud">NebulaOS Modules</a>
+      <a href="#solopreneur-engine" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-brand text-sm font-medium text-deepSlate hover:bg-pureCloud">6-Step Engine</a>
+      <a href="#pricing" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-brand text-sm font-medium text-deepSlate hover:bg-pureCloud">Pricing</a>
+    </div>
+  </header>
+
+  <!-- 2. HERO SECTION & INTERACTIVE LIVE PRODUCT MOCKUP -->
+  <section class="relative bg-pureCloud bg-subtle-grid pt-14 pb-20 lg:pt-20 lg:pb-28 border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Centered Hero Copy -->
+      <div class="max-w-3xl mx-auto text-center">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-crispWhite border border-borderHairline mb-6">
+          <span class="w-2 h-2 rounded-full bg-cyanMint animate-pulse"></span>
+          <span class="text-xs font-semibold tracking-wider uppercase text-deepSlate">
+            UNIFIED AUTONOMOUS ECOSYSTEM &bull; 2026
+          </span>
+        </div>
+
+        <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl text-deepSlate leading-[1.1] tracking-tight mb-6">
+          One System. One Brand.<br class="hidden sm:inline" />
+          <span class="text-electricCobalt">Zero Scattered Parts.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-coolCharcoal leading-relaxed max-w-2xl mx-auto mb-8">
+          <strong class="font-semibold text-deepSlate">Vanguard Core — Nexus-X</strong> unifies
+          <span class="text-deepSlate font-medium">NexusUI</span>,
+          <span class="text-deepSlate font-medium">Veloce Copilot</span>, and all
+          <span class="text-deepSlate font-medium">NebulaOS</span> domain modules into a single deterministic command spine—built so one founder can run an entire enterprise without tab fatigue or fragmented tools.
+        </p>
+
+        <!-- Primary & Secondary CTAs -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5 mb-14">
+          <button
+            onclick="launchCommandFocus()"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-brand bg-electricCobalt hover:bg-electricCobaltHover text-white font-semibold text-sm transition-colors cursor-pointer"
+          >
+            <span>Initialize Nexus-X Workspace</span>
+            <i data-lucide="arrow-right" class="w-4 h-4 stroke-[2]"></i>
+          </button>
+          <a
+            href="#architecture"
+            class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-brand bg-crispWhite hover:bg-slate-100 text-deepSlate border border-borderHairline font-semibold text-sm transition-colors"
+          >
+            <i data-lucide="layers" class="w-4 h-4 text-electricCobalt stroke-[1.75]"></i>
+            <span>Inspect Unified Architecture</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE BROWSER / COMMAND CORE MOCKUP -->
+      <div id="command-preview" class="scroll-mt-24 max-w-6xl mx-auto rounded-card bg-crispWhite border border-borderHairline overflow-hidden">
+        <!-- Browser Top Chrome -->
+        <div class="bg-deepSlate px-4 py-3 flex flex-wrap items-center justify-between gap-3 border-b border-slate-800">
+          <!-- Window Controls + Unified URL Bar -->
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-slate-600"></span>
+              <span class="w-3 h-3 rounded-full bg-slate-600"></span>
+              <span class="w-3 h-3 rounded-full bg-cyanMint"></span>
+            </div>
+            <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-brand bg-slate-800/90 border border-slate-700 text-xs text-mistGray font-mono">
+              <i data-lucide="lock" class="w-3.5 h-3.5 text-cyanMint"></i>
+              <span>nexus-x://vanguard.core/unified-command</span>
+            </div>
+          </div>
+
+          <!-- Interactive View Switcher Tabs -->
+          <div class="flex items-center bg-slate-800/80 p-1 rounded-brand border border-slate-700 w-full sm:w-auto justify-between sm:justify-start">
+            <button
+              id="tab-btn-nexusui"
+              onclick="switchWorkspaceTab('nexusui')"
+              class="workspace-tab flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold bg-electricCobalt text-white transition-colors cursor-pointer"
+            >
+              <i data-lucide="layout-dashboard" class="w-3.5 h-3.5"></i>
+              <span>NexusUI View</span>
+            </button>
+            <button
+              id="tab-btn-copilot"
+              onclick="switchWorkspaceTab('copilot')"
+              class="workspace-tab flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold text-mistGray hover:text-white transition-colors cursor-pointer"
+            >
+              <i data-lucide="cpu" class="w-3.5 h-3.5"></i>
+              <span>Veloce Copilot Console</span>
+            </button>
+            <button
+              id="tab-btn-nebula"
+              onclick="switchWorkspaceTab('nebula')"
+              class="workspace-tab flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-[6px] text-xs font-semibold text-mistGray hover:text-white transition-colors cursor-pointer"
+            >
+              <i data-lucide="activity" class="w-3.5 h-3.5"></i>
+              <span>NebulaOS Telemetry</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 1: NEXUSUI UNIFIED DASHBOARD VIEW -->
+        <div id="workspace-panel-nexusui" class="p-5 sm:p-7 bg-crispWhite">
+          <!-- Top Status Strip -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-borderHairline">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-cyanMint/15 text-deepSlate font-semibold text-[11px] uppercase tracking-wider border border-cyanMint/40">
+                  NexusUI v4.2 Active
+                </span>
+                <span class="text-xs text-mistGray font-mono">Spine Latency: 4.2ms</span>
+              </div>
+              <h2 class="font-display font-bold text-xl text-deepSlate mt-1">
+                Executive Command Overview &mdash; Single-Pane State
+              </h2>
+            </div>
+            <div class="flex items-center gap-2">
+              <button
+                onclick="triggerQuickSync()"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-brand border border-borderHairline bg-pureCloud hover:bg-slate-100 text-deepSlate text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-electricCobalt"></i>
+                <span>Sync All Modules</span>
+              </button>
+              <button
+                onclick="switchWorkspaceTab('copilot')"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-brand bg-electricCobalt hover:bg-electricCobaltHover text-white text-xs font-semibold transition-colors cursor-pointer"
+              >
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+                <span>Command Veloce</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- KPI Cards Row -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+            <div class="p-4 rounded-card bg-pureCloud border border-borderHairline">
+              <div class="flex items-center justify-between text-xs font-medium text-mistGray mb-2">
+                <span>ACTIVE AUTONOMOUS AGENTS</span>
+                <i data-lucide="bot" class="w-4 h-4 text-electricCobalt"></i>
+              </div>
+              <div class="font-display font-bold text-2xl text-deepSlate">12 / 12</div>
+              <div class="text-xs text-emerald-600 font-medium mt-1 flex items-center gap-1">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>100% Bound to Vanguard Core</span>
+              </div>
+            </div>
+
+            <div class="p-4 rounded-card bg-pureCloud border border-borderHairline">
+              <div class="flex items-center justify-between text-xs font-medium text-mistGray mb-2">
+                <span>SAAS TOOLS REPLACED</span>
+                <i data-lucide="layers" class="w-4 h-4 text-cyanMint"></i>
+              </div>
+              <div class="font-display font-bold text-2xl text-deepSlate">14 Apps</div>
+              <div class="text-xs text-coolCharcoal mt-1">
+                Saved <strong class="text-deepSlate">$640/mo</strong> in scattered fees
+              </div>
+            </div>
+
+            <div class="p-4 rounded-card bg-pureCloud border border-borderHairline">
+              <div class="flex items-center justify-between text-xs font-medium text-mistGray mb-2">
+                <span>SAFEDISHA THREAT POSTURE</span>
+                <i data-lucide="shield-check" class="w-4 h-4 text-electricCobalt"></i>
+              </div>
+              <div class="font-display font-bold text-2xl text-deepSlate">Zero Trust</div>
+              <div class="text-xs text-coolCharcoal mt-1">
+                256-bit Vault &bull; 0 Anomalies
+              </div>
+            </div>
+
+            <div class="p-4 rounded-card bg-pureCloud border border-borderHairline">
+              <div class="flex items-center justify-between text-xs font-medium text-mistGray mb-2">
+                <span>SOLOPRENEUR PIPELINE</span>
+                <i data-lucide="trending-up" class="w-4 h-4 text-cyanMint"></i>
+              </div>
+              <div class="font-display font-bold text-2xl text-deepSlate">6 / 6 Stages</div>
+              <div class="text-xs text-coolCharcoal mt-1">
+                Ideate &rarr; Scale Automated
+              </div>
+            </div>
+          </div>
+
+          <!-- Unified Cross-Module Live Feed -->
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+            <!-- Left 2 Columns: Active Unified Pipeline -->
+            <div class="lg:col-span-2 rounded-card border border-borderHairline bg-crispWhite p-4">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-semibold text-sm text-deepSlate">
+                  Live Unified State Bus (Vanguard Core &harr; NebulaOS)
+                </h3>
+                <span class="text-[11px] font-mono text-electricCobalt bg-blue-50 px-2 py-0.5 rounded border border-blue-200">
+                  STREAMING
+                </span>
+              </div>
+              <div class="divide-y divide-borderHairline text-xs">
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-electricCobalt"></span>
+                    <span class="font-semibold text-deepSlate">[Veloce Copilot]</span>
+                    <span class="text-coolCharcoal">Generated Q4 Product Launch Brief &amp; dispatched to NexusUI Canvas</span>
+                  </div>
+                  <span class="font-mono text-mistGray shrink-0">Just now</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-cyanMint"></span>
+                    <span class="font-semibold text-deepSlate">[SafeDisha Core]</span>
+                    <span class="text-coolCharcoal">Verified API token rotation &amp; sealed audit log in Identity Vault</span>
+                  </div>
+                  <span class="font-mono text-mistGray shrink-0">2m ago</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-electricCobalt"></span>
+                    <span class="font-semibold text-deepSlate">[FutureNest IoT]</span>
+                    <span class="text-coolCharcoal">Studio acoustic &amp; lighting profile synced for deep-work block</span>
+                  </div>
+                  <span class="font-mono text-mistGray shrink-0">9m ago</span>
+                </div>
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-cyanMint"></span>
+                    <span class="font-semibold text-deepSlate">[Agentic Core]</span>
+                    <span class="text-coolCharcoal">Published 3 multi-channel assets &amp; updated CRM conversion ledger</span>
+                  </div>
+                  <span class="font-mono text-mistGray shrink-0">18m ago</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Quick Command Launcher -->
+            <div class="rounded-card border border-borderHairline bg-pureCloud p-4 flex flex-col justify-between">
+              <div>
+                <h3 class="font-display font-semibold text-sm text-deepSlate mb-1">
+                  One-Click Cross-System Triggers
+                </h3>
+                <p class="text-xs text-coolCharcoal mb-3">
+                  Execute multi-module workflows without switching windows.
+                </p>
+                <div class="space-y-2">
+                  <button
+                    onclick="runPresetCommand('Launch Full 6-Step Content & Funnel Sequence')"
+                    class="w-full text-left px-3 py-2.5 rounded-brand bg-crispWhite hover:border-electricCobalt border border-borderHairline text-xs font-medium text-deepSlate flex items-center justify-between transition-colors cursor-pointer"
+                  >
+                    <span>&rarr; Run 6-Step Solopreneur Loop</span>
+                    <i data-lucide="play" class="w-3.5 h-3.5 text-electricCobalt"></i>
+                  </button>
+                  <button
+                    onclick="runPresetCommand('Audit SafeDisha Telemetry & Seal Blockchain Vault')"
+                    class="w-full text-left px-3 py-2.5 rounded-brand bg-crispWhite hover:border-electricCobalt border border-borderHairline text-xs font-medium text-deepSlate flex items-center justify-between transition-colors cursor-pointer"
+                  >
+                    <span>&rarr; SafeDisha + Vault Zero-Trust Scan</span>
+                    <i data-lucide="shield" class="w-3.5 h-3.5 text-cyanMint"></i>
+                  </button>
+                  <button
+                    onclick="runPresetCommand('Engage FutureNest Studio Focus Mode + Mute Alerts')"
+                    class="w-full text-left px-3 py-2.5 rounded-brand bg-crispWhite hover:border-electricCobalt border border-borderHairline text-xs font-medium text-deepSlate flex items-center justify-between transition-colors cursor-pointer"
+                  >
+                    <span>&rarr; Sync FutureNest Studio Focus</span>
+                    <i data-lucide="home" class="w-3.5 h-3.5 text-electricCobalt"></i>
+                  </button>
+                </div>
+              </div>
+              <div class="mt-4 pt-3 border-t border-borderHairline flex items-center justify-between text-[11px] text-mistGray">
+                <span>Brand State: UNIFIED</span>
+                <span class="text-deepSlate font-semibold">Vanguard Core 2026</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: VELOCE COPILOT LIVE COMMAND CONSOLE -->
+        <div id="workspace-panel-copilot" class="hidden p-5 sm:p-7 bg-deepSlate text-white">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-4 border-b border-slate-800">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-cyanMint/20 text-cyanMint font-semibold text-[11px] uppercase tracking-wider border border-cyanMint/30">
+                  Veloce Copilot &bull; Embedded Execution Engine
+                </span>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mt-1">
+                Direct Natural-Language &amp; Deterministic Command Spine
+              </h3>
+            </div>
+            <button
+              onclick="clearCopilotConsole()"
+              class="self-start sm:self-auto px-3 py-1.5 rounded-brand border border-slate-700 hover:border-slate-500 text-xs text-mistGray hover:text-white transition-colors cursor-pointer"
+            >
+              Clear Output
+            </button>
+          </div>
+
+          <!-- Terminal Output Window -->
+          <div
+            id="copilot-terminal-output"
+            class="console-scroll h-64 overflow-y-auto rounded-brand bg-slate-950 border border-slate-800 p-4 font-mono text-xs space-y-3 mb-4"
+          >
+            <div class="text-cyanMint">
+              [SYSTEM] Vanguard Core — Nexus-X Spine initialized. Veloce Copilot bound to NexusUI &amp; 4 NebulaOS modules.
+            </div>
+            <div class="text-mistGray">
+              [READY] Type an instruction below or select a preset command to orchestrate Design, Content, Security, or IoT execution.
+            </div>
+          </div>
+
+          <!-- Preset Prompt Pills -->
+          <div class="flex flex-wrap items-center gap-2 mb-3">
+            <span class="text-[11px] uppercase tracking-wider text-mistGray font-semibold">Quick Triggers:</span>
+            <button
+              onclick="executeCopilotPrompt('Deploy digital product launch campaign across NexusUI & Agentic Core')"
+              class="px-2.5 py-1 rounded-brand bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition-colors cursor-pointer"
+            >
+              + Deploy Product Campaign
+            </button>
+            <button
+              onclick="executeCopilotPrompt('Run SafeDisha anomaly detection & verify Identity Vault hashes')"
+              class="px-2.5 py-1 rounded-brand bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition-colors cursor-pointer"
+            >
+              + SafeDisha Security Audit
+            </button>
+            <button
+              onclick="executeCopilotPrompt('Automate weekly invoicing, CRM sync & FutureNest office climate')"
+              class="px-2.5 py-1 rounded-brand bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs text-slate-200 transition-colors cursor-pointer"
+            >
+              + Full Ops + IoT Sync
+            </button>
+          </div>
+
+          <!-- Interactive Prompt Input -->
+          <form onsubmit="handleCopilotSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono text-cyanMint text-xs font-bold">&gt;_</span>
+              <input
+                id="copilot-input"
+                type="text"
+                placeholder="Command Veloce Copilot (e.g., 'Build funnel, verify vault, schedule posts')..."
+                class="w-full pl-10 pr-4 py-3 rounded-brand bg-slate-900 border border-slate-700 focus:border-electricCobalt focus:outline-none text-sm text-white placeholder-mistGray font-mono"
+              />
+            </div>
+            <button
+              type="submit"
+              class="px-5 py-3 rounded-brand bg-electricCobalt hover:bg-electricCobaltHover text-white text-sm font-semibold inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shrink-0"
+            >
+              <span>Execute</span>
+              <i data-lucide="corner-down-left" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 3: NEBULAOS MODULE TELEMETRY -->
+        <div id="workspace-panel-nebula" class="hidden p-5 sm:p-7 bg-crispWhite">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 mb-5 border-b border-borderHairline">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-blue-50 text-electricCobalt font-semibold text-[11px] uppercase tracking-wider border border-blue-200">
+                Native Kernel Modules &bull; Zero External APIs
+              </span>
+              <h3 class="font-display font-bold text-xl text-deepSlate mt-1">
+                NebulaOS Subsystems Running Inside Vanguard Core
+              </h3>
+            </div>
+            <span class="text-xs font-mono text-coolCharcoal bg-pureCloud px-3 py-1.5 rounded-brand border border-borderHairline">
+              Memory Footprint: Unified Shared State
+            </span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Telemetry 1 -->
+            <div class="p-4 rounded-card border border-borderHairline bg-pureCloud">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="home" class="w-4 h-4 text-electricCobalt"></i>
+                  <span class="font-display font-bold text-sm text-deepSlate">FutureNest Smart Home</span>
+                </div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">ONLINE</span>
+              </div>
+              <p class="text-xs text-coolCharcoal mb-3">18 IoT endpoints bridged directly to your solopreneur work schedule.</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-electricCobalt h-full w-[94%]"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-mistGray mt-1.5 font-mono">
+                <span>Automation Efficiency: 94%</span>
+                <span>21.5&deg;C Studio Optimal</span>
+              </div>
+            </div>
+
+            <!-- Telemetry 2 -->
+            <div class="p-4 rounded-card border border-borderHairline bg-pureCloud">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="shield-alert" class="w-4 h-4 text-cyanMint"></i>
+                  <span class="font-display font-bold text-sm text-deepSlate">SafeDisha Security &amp; Analytics</span>
+                </div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">PROTECTED</span>
+              </div>
+              <p class="text-xs text-coolCharcoal mb-3">Real-time AI anomaly inspection across traffic, endpoints, and data streams.</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyanMint h-full w-[100%]"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-mistGray mt-1.5 font-mono">
+                <span>Threat Shield: 100%</span>
+                <span>14,820 Events Audited</span>
+              </div>
+            </div>
+
+            <!-- Telemetry 3 -->
+            <div class="p-4 rounded-card border border-borderHairline bg-pureCloud">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="brain-circuit" class="w-4 h-4 text-electricCobalt"></i>
+                  <span class="font-display font-bold text-sm text-deepSlate">Nebula Agentic Core</span>
+                </div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">EXECUTING</span>
+              </div>
+              <p class="text-xs text-coolCharcoal mb-3">Autonomous goal decomposition, adaptive memory, and multi-agent routing.</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-electricCobalt h-full w-[88%]"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-mistGray mt-1.5 font-mono">
+                <span>Active Objectives: 4</span>
+                <span>Adaptive Learning v3.8</span>
+              </div>
+            </div>
+
+            <!-- Telemetry 4 -->
+            <div class="p-4 rounded-card border border-borderHairline bg-pureCloud">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2">
+                  <i data-lucide="key-round" class="w-4 h-4 text-cyanMint"></i>
+                  <span class="font-display font-bold text-sm text-deepSlate">Identity &amp; Blockchain Vault</span>
+                </div>
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">SEALED</span>
+              </div>
+              <p class="text-xs text-coolCharcoal mb-3">Zero-knowledge cryptographic vault, hardware MFA, and immutable IP ledger.</p>
+              <div class="w-full bg-slate-200 h-1.5 rounded-full overflow-hidden">
+                <div class="bg-cyanMint h-full w-[100%]"></div>
+              </div>
+              <div class="flex justify-between text-[11px] text-mistGray mt-1.5 font-mono">
+                <span>Block Height: #904,112</span>
+                <span>E2E Zero-Knowledge</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. UNIFIED STACK ARCHITECTURE (HOW IT CONNECTS) -->
+  <section id="architecture" class="scroll-mt-20 py-20 lg:py-24 bg-crispWhite border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-electricCobalt">
+          Architectural Spine
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-deepSlate mt-2 mb-4">
+          How Vanguard Core Connects Every Layer
+        </h2>
+        <p class="text-base text-coolCharcoal leading-relaxed">
+          Instead of duct-taping disconnected SaaS apps with fragile webhooks, Vanguard Core — Nexus-X establishes a strict 3-tier deterministic backbone. Click any tier below to inspect live data routing and technical contracts.
+        </p>
+      </div>
+
+      <!-- Interactive 3-Tier Flow Diagram -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch mb-8">
+        <!-- Tier 1 -->
+        <button
+          id="arch-card-1"
+          onclick="selectArchitectureTier(1)"
+          class="arch-node-active text-left p-6 rounded-card bg-pureCloud border border-borderHairline transition-all cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-brand bg-deepSlate text-white font-mono text-xs font-semibold">
+                TIER 01 &bull; SPINE
+              </span>
+              <i data-lucide="server" class="w-5 h-5 text-electricCobalt"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-deepSlate mb-2">
+              Vanguard Core — Nexus-X
+            </h3>
+            <p class="text-sm text-coolCharcoal leading-relaxed mb-4">
+              Central State Engine, Deterministic Event Bus, Unified Auth, and Single-Brand API Spine.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-borderHairline flex items-center justify-between text-xs font-semibold text-electricCobalt">
+            <span>Inspect Layer Contract</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <!-- Tier 2 -->
+        <button
+          id="arch-card-2"
+          onclick="selectArchitectureTier(2)"
+          class="text-left p-6 rounded-card bg-pureCloud border border-borderHairline hover:border-slate-300 transition-all cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-brand bg-electricCobalt text-white font-mono text-xs font-semibold">
+                TIER 02 &bull; INTERFACE + AI
+              </span>
+              <i data-lucide="sparkles" class="w-5 h-5 text-cyanMint"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-deepSlate mb-2">
+              NexusUI + Veloce Copilot
+            </h3>
+            <p class="text-sm text-coolCharcoal leading-relaxed mb-4">
+              Unified Cloud Design System paired with an embedded real-time AI execution &amp; automation partner.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-borderHairline flex items-center justify-between text-xs font-semibold text-electricCobalt">
+            <span>Inspect Layer Contract</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+
+        <!-- Tier 3 -->
+        <button
+          id="arch-card-3"
+          onclick="selectArchitectureTier(3)"
+          class="text-left p-6 rounded-card bg-pureCloud border border-borderHairline hover:border-slate-300 transition-all cursor-pointer flex flex-col justify-between"
+        >
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-2.5 py-1 rounded-brand bg-cyanMint/20 text-deepSlate border border-cyanMint/40 font-mono text-xs font-semibold">
+                TIER 03 &bull; EXECUTION
+              </span>
+              <i data-lucide="boxes" class="w-5 h-5 text-electricCobalt"></i>
+            </div>
+            <h3 class="font-display font-bold text-xl text-deepSlate mb-2">
+              NebulaOS Domain Modules
+            </h3>
+            <p class="text-sm text-coolCharcoal leading-relaxed mb-4">
+              Specialized native engines for Smart IoT, Security Telemetry, Autonomous Agents, and Blockchain Identity.
+            </p>
+          </div>
+          <div class="pt-3 border-t border-borderHairline flex items-center justify-between text-xs font-semibold text-electricCobalt">
+            <span>Inspect Layer Contract</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </button>
+      </div>
+
+      <!-- Dynamic Technical Spec Inspector Panel -->
+      <div id="arch-inspector-panel" class="rounded-card bg-deepSlate text-white p-6 sm:p-8 border border-slate-800">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 items-center">
+          <div class="lg:col-span-2">
+            <div class="flex items-center gap-2 mb-2">
+              <span id="inspector-badge" class="px-2.5 py-0.5 rounded bg-electricCobalt text-white text-xs font-mono font-semibold">
+                TIER 01 SPECIFICATION
+              </span>
+              <span id="inspector-protocol" class="text-xs font-mono text-cyanMint">
+                Protocol: gRPC + Zero-Copy Event Bus
+              </span>
+            </div>
+            <h4 id="inspector-title" class="font-display font-bold text-2xl text-white mb-2">
+              Vanguard Core — Nexus-X (Central Engine &amp; Command Spine)
+            </h4>
+            <p id="inspector-desc" class="text-sm text-slate-300 leading-relaxed">
+              Acts as the single source of truth across your entire digital and physical operation. Every state mutation, user permission, AI prompt execution, and IoT sensor trigger passes through Nexus-X with deterministic auditability—eliminating duplicate logins and fragmented databases.
+            </p>
+          </div>
+          <div class="bg-slate-900/90 rounded-brand border border-slate-800 p-4 font-mono text-xs space-y-2">
+            <div class="text-mistGray uppercase text-[10px] tracking-wider">Live Bridge Telemetry</div>
+            <div id="inspector-metric-1" class="text-white flex justify-between">
+              <span>State Synchronization:</span>
+              <span class="text-cyanMint">Real-time (&lt;5ms)</span>
+            </div>
+            <div id="inspector-metric-2" class="text-white flex justify-between">
+              <span>Identity Context:</span>
+              <span class="text-cyanMint">Single Root Token</span>
+            </div>
+            <div id="inspector-metric-3" class="text-white flex justify-between">
+              <span>Brand Consistency:</span>
+              <span class="text-cyanMint">100% Enforced</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. NEBULAOS INTEGRATED MODULES GRID -->
+  <section id="nebula-modules" class="scroll-mt-20 py-20 lg:py-24 bg-pureCloud border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <span class="text-xs font-semibold uppercase tracking-wider text-electricCobalt">
+            Native NebulaOS Ecosystem
+          </span>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-deepSlate mt-2 mb-3">
+            Four Domain Engines. Zero App-Switching.
+          </h2>
+          <p class="text-base text-coolCharcoal">
+            Every NebulaOS module mounts directly inside NexusUI and responds to Veloce Copilot commands out of the box.
+          </p>
+        </div>
+        <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-brand bg-crispWhite border border-borderHairline text-xs font-semibold text-deepSlate">
+          <span class="w-2 h-2 rounded-full bg-cyanMint"></span>
+          <span>All 4 Modules Mounted in Nexus-X</span>
+        </div>
+      </div>
+
+      <!-- 4 Crisp Module Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Module 1: FutureNest Smart Home -->
+        <div class="p-6 sm:p-7 rounded-card bg-crispWhite border border-borderHairline hover:border-electricCobalt transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-brand bg-pureCloud border border-borderHairline flex items-center justify-center text-electricCobalt">
+                <i data-lucide="home" class="w-5 h-5 stroke-[1.75]"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-pureCloud border border-borderHairline text-[11px] font-semibold text-coolCharcoal">
+                IoT &amp; Physical Environment
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-deepSlate mb-2">
+              FutureNest Smart Home
+            </h3>
+            <p class="text-sm text-coolCharcoal leading-relaxed mb-5">
+              Unifies physical workspace and home automation directly with your digital calendar. Automatically adjusts studio lighting, climate, power routing, and ambient focus states when Veloce Copilot initiates deep-work or recording sessions.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono text-mistGray">Bridge: Matter / MQTT / Nexus-X</span>
+            <button
+              onclick="inspectModuleInConsole('FutureNest Smart Home')"
+              class="font-semibold text-electricCobalt hover:text-electricCobaltHover inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Test Module Trigger</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Module 2: SafeDisha Dashboard -->
+        <div class="p-6 sm:p-7 rounded-card bg-crispWhite border border-borderHairline hover:border-electricCobalt transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-brand bg-pureCloud border border-borderHairline flex items-center justify-center text-cyanMint">
+                <i data-lucide="shield-check" class="w-5 h-5 stroke-[1.75]"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-pureCloud border border-borderHairline text-[11px] font-semibold text-coolCharcoal">
+                Threat Detection &amp; Analytics
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-deepSlate mb-2">
+              SafeDisha Dashboard
+            </h3>
+            <p class="text-sm text-coolCharcoal leading-relaxed mb-5">
+              Continuous AI threat detection, behavioral telemetry, and executive security administration. Monitors every automated agent action, inbound webhook, and customer data stream to block anomalies before they impact operations.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono text-mistGray">Engine: Real-Time Heuristic Guard</span>
+            <button
+              onclick="inspectModuleInConsole('SafeDisha Dashboard')"
+              class="font-semibold text-electricCobalt hover:text-electricCobaltHover inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Test Module Trigger</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Module 3: Nebula Agentic Core -->
+        <div class="p-6 sm:p-7 rounded-card bg-crispWhite border border-borderHairline hover:border-electricCobalt transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-brand bg-pureCloud border border-borderHairline flex items-center justify-center text-electricCobalt">
+                <i data-lucide="brain-circuit" class="w-5 h-5 stroke-[1.75]"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-pureCloud border border-borderHairline text-[11px] font-semibold text-coolCharcoal">
+                Multi-Agent Orchestration
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-deepSlate mb-2">
+              Nebula Agentic Core
+            </h3>
+            <p class="text-sm text-coolCharcoal leading-relaxed mb-5">
+              Autonomous goal setting, adaptive memory, and multi-agent task execution. Translates high-level CEO objectives into structured research, design assets, video scripts, and multi-channel campaigns without manual micro-management.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono text-mistGray">Runtime: Deterministic DAG Agents</span>
+            <button
+              onclick="inspectModuleInConsole('Nebula Agentic Core')"
+              class="font-semibold text-electricCobalt hover:text-electricCobaltHover inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Test Module Trigger</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Module 4: Identity & Security Vault -->
+        <div class="p-6 sm:p-7 rounded-card bg-crispWhite border border-borderHairline hover:border-electricCobalt transition-colors flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-11 h-11 rounded-brand bg-pureCloud border border-borderHairline flex items-center justify-center text-cyanMint">
+                <i data-lucide="lock" class="w-5 h-5 stroke-[1.75]"></i>
+              </div>
+              <span class="px-2.5 py-1 rounded-full bg-pureCloud border border-borderHairline text-[11px] font-semibold text-coolCharcoal">
+                Blockchain Vault &amp; E2E Crypto
+              </span>
+            </div>
+            <h3 class="font-display font-bold text-xl text-deepSlate mb-2">
+              Identity &amp; Security Vault
+            </h3>
+            <p class="text-sm text-coolCharcoal leading-relaxed mb-5">
+              Cryptographic identity spine featuring zero-knowledge secret storage, hardware-enforced MFA, and verifiable blockchain provenance for your digital products, contracts, and intellectual property.
+            </p>
+          </div>
+          <div class="pt-4 border-t border-borderHairline flex flex-wrap items-center justify-between gap-2 text-xs">
+            <span class="font-mono text-mistGray">Cipher: AES-256-GCM + ZK-Proofs</span>
+            <button
+              onclick="inspectModuleInConsole('Identity & Security Vault')"
+              class="font-semibold text-electricCobalt hover:text-electricCobaltHover inline-flex items-center gap-1 cursor-pointer"
+            >
+              <span>Test Module Trigger</span>
+              <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SOLOPRENEUR 6-STEP AUTOMATION ENGINE MAPPING -->
+  <section id="solopreneur-engine" class="scroll-mt-20 py-20 lg:py-24 bg-crispWhite border-b border-borderHairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-semibold uppercase tracking-wider text-electricCobalt">
+          The Modern Solopreneur System (2026)
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-deepSlate mt-2 mb-4">
+          6-Step One-Person AI Business Loop &mdash; Consolidated
+        </h2>
+        <p class="text-base text-coolCharcoal leading-relaxed">
+          Tools don&rsquo;t build businesses&mdash;systems do. Vanguard Core — Nexus-X replaces six separate categories of scattered subscriptions with one unified execution pipeline where <strong class="text-deepSlate">you act as CEO</strong>.
+        </p>
+      </div>
+
+      <!-- Responsive Structured Comparison Table / Matrix -->
+      <div class="rounded-card border border-borderHairline overflow-hidden bg-crispWhite">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-pureCloud border-b border-borderHairline text-xs font-display font-bold uppercase tracking-wider text-deepSlate">
+                <th class="py-4 px-5">Stage</th>
+                <th class="py-4 px-5">Core Business Function</th>
+                <th class="py-4 px-5">Fragmented Legacy Stack</th>
+                <th class="py-4 px-5 text-electricCobalt">Vanguard Core — Nexus-X Native Layer</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-borderHairline text-sm">
+              <tr class="hover:bg-pureCloud/60 transition-colors">
+                <td class="py-4 px-5 font-display font-bold text-deepSlate whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deepSlate text-white text-xs mr-2">1</span>
+                  AI Assistant
+                </td>
+                <td class="py-4 px-5 text-coolCharcoal">Research, ideation, strategic writing &amp; problem solving</td>
+                <td class="py-4 px-5 text-mistGray line-through">Standalone chat tabs &amp; copy-paste notes</td>
+                <td class="py-4 px-5 font-semibold text-deepSlate">
+                  Veloce Copilot Brainpower Partner (Context-Aware)
+                </td>
+              </tr>
+
+              <tr class="hover:bg-pureCloud/60 transition-colors">
+                <td class="py-4 px-5 font-display font-bold text-deepSlate whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deepSlate text-white text-xs mr-2">2</span>
+                  Design
+                </td>
+                <td class="py-4 px-5 text-coolCharcoal">Brand identity, UI assets, thumbnails &amp; pitch decks</td>
+                <td class="py-4 px-5 text-mistGray line-through">Disconnected web editors &amp; asset folders</td>
+                <td class="py-4 px-5 font-semibold text-deepSlate">
+                  NexusUI Generative Brand &amp; Component Studio
+                </td>
+              </tr>
+
+              <tr class="hover:bg-pureCloud/60 transition-colors">
+                <td class="py-4 px-5 font-display font-bold text-deepSlate whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deepSlate text-white text-xs mr-2">3</span>
+                  Content
+                </td>
+                <td class="py-4 px-5 text-coolCharcoal">Short-form reels, voiceovers, subtitles &amp; media production</td>
+                <td class="py-4 px-5 text-mistGray line-through">Separate video, audio &amp; caption utilities</td>
+                <td class="py-4 px-5 font-semibold text-deepSlate">
+                  Nebula Agentic Core Media Synthesis Pipeline
+                </td>
+              </tr>
+
+              <tr class="hover:bg-pureCloud/60 transition-colors">
+                <td class="py-4 px-5 font-display font-bold text-deepSlate whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deepSlate text-white text-xs mr-2">4</span>
+                  Marketing
+                </td>
+                <td class="py-4 px-5 text-coolCharcoal">SEO distribution, social scheduling, email &amp; traffic analytics</td>
+                <td class="py-4 px-5 text-mistGray line-through">5 social schedulers + external analytics</td>
+                <td class="py-4 px-5 font-semibold text-deepSlate">
+                  Nexus-X Growth Telemetry + SafeDisha Traffic Guard
+                </td>
+              </tr>
+
+              <tr class="hover:bg-pureCloud/60 transition-colors">
+                <td class="py-4 px-5 font-display font-bold text-deepSlate whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-deepSlate text-white text-xs mr-2">5</span>
+                  Sales
+                </td>
+                <td class="py-4 px-5 text-coolCharcoal">Digital products, courses, consulting &amp; storefront checkout</td>
+                <td class="py-4 px-5 text-mistGray line-through">Third-party storefronts taking high splits</td>
+                <td class="py-4 px-5 font-semibold text-deepSlate">
+                  Direct Commerce Spine + Identity Vault Licensing
+                </td>
+              </tr>
+
+              <tr class="hover:bg-pureCloud/60 transition-colors">
+                <td class="py-4 px-5 font-display font-bold text-deepSlate whitespace-nowrap">
+                  <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-electricCobalt text-white text-xs mr-2">6</span>
+                  Automation
+                </td>
+                <td class="py-4 px-5 text-coolCharcoal">AI agents, CRM, invoicing, task routing &amp; environment sync</td>
+                <td class="py-4 px-5 text-mistGray line-through">Fragile webhook glue &amp; manual zaps</td>
+                <td class="py-4 px-5 font-semibold text-electricCobalt">
+                  Vanguard Core Native Event Bus + FutureNest Sync
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. TRANSPARENT PRICING (FREE & PRO COMMAND TIERS) -->
+  <section id="pricing" class="scroll-mt-20 py-20 lg:py-24 bg-pureCloud">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-semibold uppercase tracking-wider text-electricCobalt">
+          Transparent Licensing
+        </span>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-deepSlate mt-2 mb-4">
+          Start Small. Stay Consistent. Scale Big.
+        </h2>
+        <p class="text-base text-coolCharcoal mb-6">
+          One unified license covers Vanguard Core, NexusUI, Veloce Copilot, and all NebulaOS modules. No per-module upsells.
+        </p>
+
+        <!-- Monthly / Annual Billing Toggle -->
+        <div class="inline-flex items-center p-1 rounded-brand bg-crispWhite border border-borderHairline">
+          <button
+            id="billing-monthly"
+            onclick="setBillingCycle('monthly')"
+            class="px-4 py-2 rounded-[6px] text-xs font-semibold bg-deepSlate text-white transition-colors cursor-pointer"
+          >
+            Monthly Billing
+          </button>
+          <button
+            id="billing-annual"
+            onclick="setBillingCycle('annual')"
+            class="px-4 py-2 rounded-[6px] text-xs font-semibold text-coolCharcoal hover:text-deepSlate transition-colors cursor-pointer flex items-center gap-1.5"
+          >
+            <span>Annual Billing</span>
+            <span class="px-1.5 py-0.5 rounded bg-cyanMint/20 text-deepSlate text-[10px] font-bold">SAVE 20%</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 2-Column Pricing Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+        <!-- Tier 1: Starter Core (Free) -->
+        <div class="p-7 sm:p-8 rounded-card bg-crispWhite border border-borderHairline flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-lg text-deepSlate">Starter Core</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-pureCloud border border-borderHairline text-xs font-semibold text-coolCharcoal">
+                Solo Builder
+              </span>
+            </div>
+            <p class="text-sm text-coolCharcoal mb-6">
+              Everything required to consolidate your personal workflow onto the Vanguard Core — Nexus-X spine.
+            </p>
+
+            <div class="mb-6 pb-6 border-b border-borderHairline">
+              <div class="flex items-baseline gap-1">
+                <span class="font-display font-bold text-4xl text-deepSlate">$0</span>
+                <span class="text-sm text-mistGray">/ forever</span>
+              </div>
+              <p class="text-xs text-mistGray mt-1">No credit card required. Instant workspace provisioning.</p>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-coolCharcoal mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-electricCobalt shrink-0 mt-0.5 stroke-[2]"></i>
+                <span><strong class="text-deepSlate">Vanguard Core — Nexus-X</strong> Single-Workspace Spine</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-electricCobalt shrink-0 mt-0.5 stroke-[2]"></i>
+                <span><strong class="text-deepSlate">NexusUI</strong> Unified Dashboard &amp; Brand System</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-electricCobalt shrink-0 mt-0.5 stroke-[2]"></i>
+                <span><strong class="text-deepSlate">Veloce Copilot</strong> (100 deterministic executions/mo)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-electricCobalt shrink-0 mt-0.5 stroke-[2]"></i>
+                <span>Core <strong class="text-deepSlate">Identity Vault</strong> + Basic SafeDisha Monitoring</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            onclick="selectPlan('Starter Core (Free)')"
+            class="w-full py-3 px-5 rounded-brand bg-pureCloud hover:bg-slate-200/70 text-deepSlate border border-borderHairline font-semibold text-sm transition-colors cursor-pointer"
+          >
+            Deploy Free Core
+          </button>
+        </div>
+
+        <!-- Tier 2: Vanguard Pro — Nexus-X Scale -->
+        <div class="p-7 sm:p-8 rounded-card bg-deepSlate text-white border border-deepSlate flex flex-col justify-between relative">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="font-display font-bold text-lg text-white">Vanguard Pro &mdash; Nexus-X Scale</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-cyanMint text-deepSlate text-xs font-bold uppercase tracking-wide">
+                Full Autonomous
+              </span>
+            </div>
+            <p class="text-sm text-slate-300 mb-6">
+              Unrestricted autonomous orchestration across all 4 NebulaOS modules and the 6-Step Solopreneur Engine.
+            </p>
+
+            <div class="mb-6 pb-6 border-b border-slate-800">
+              <div class="flex items-baseline gap-1.5">
+                <span id="pro-price-display" class="font-display font-bold text-4xl text-white">$49</span>
+                <span class="text-sm text-mistGray">/ month</span>
+              </div>
+              <p id="pro-billing-note" class="text-xs text-cyanMint mt-1">
+                Billed monthly. Cancel or downgrade in one click.
+              </p>
+            </div>
+
+            <ul class="space-y-3.5 text-sm text-slate-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-cyanMint shrink-0 mt-0.5 stroke-[2]"></i>
+                <span><strong class="text-white">Unlimited Veloce Copilot</strong> Autonomous Workflows</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-cyanMint shrink-0 mt-0.5 stroke-[2]"></i>
+                <span>Full <strong class="text-white">NebulaOS Suite</strong> (FutureNest, SafeDisha, Agentic Core, Blockchain Vault)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-cyanMint shrink-0 mt-0.5 stroke-[2]"></i>
+                <span>Automated <strong class="text-white">6-Step Solopreneur Pipeline</strong> (Content, Funnel &amp; CRM)</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i data-lucide="check" class="w-4 h-4 text-cyanMint shrink-0 mt-0.5 stroke-[2]"></i>
+                <span>Zero-Trust Hardware MFA &amp; Custom Domain Brand Spine</span>
+              </li>
+            </ul>
+          </div>
+
+          <button
+            onclick="selectPlan('Vanguard Pro — Nexus-X Scale')"
+            class="w-full py-3 px-5 rounded-brand bg-electricCobalt hover:bg-electricCobaltHover text-white font-semibold text-sm transition-colors cursor-pointer"
+          >
+            Activate Vanguard Pro
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MINIMALIST DEEP SLATE FOOTER -->
+  <footer class="bg-deepSlate text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-slate-800">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded-brand bg-slate-900 border border-slate-700 flex items-center justify-center">
+              <svg class="w-4 h-4 text-cyanMint" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"></polygon>
+              </svg>
+            </div>
+            <span class="font-display font-bold text-white text-base">
+              Vanguard Core <span class="text-cyanMint">// Nexus-X</span>
+            </span>
+          </div>
+          <p class="text-xs text-mistGray mt-2">
+            One System. One Brand. Zero Scattered Parts.
+          </p>
+        </div>
+
+        <!-- Live System Operational Status Indicator -->
+        <div class="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-brand bg-slate-900 border border-slate-800">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span class="text-xs font-mono text-slate-200">
+            All NebulaOS &amp; Vanguard Core Systems Operational
+          </span>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mistGray">
+        <div>
+          &copy; 2026 Vanguard Core — Nexus-X Ecosystem. Built for the Autonomous Solopreneur.
+        </div>
+        <div class="flex items-center gap-6">
+          <a href="#architecture" class="hover:text-white transition-colors">Architecture</a>
+          <a href="#nebula-modules" class="hover:text-white transition-colors">NebulaOS</a>
+          <a href="#solopreneur-engine" class="hover:text-white transition-colors">6-Step System</a>
+          <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE APPLICATION LOGIC -->
+  <script>
+    // Initialize Lucide Icons on DOM load
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.lucide) {
+        lucide.createIcons();
+      }
+    });
+
+    // Mobile Menu Toggle
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) {
+        menu.classList.toggle('hidden');
+      }
+    }
+
+    // Toast Notification Helper (Replaces alert())
+    function showToast(title, message) {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const toast = document.createElement('div');
+      toast.className =
+        'pointer-events-auto max-w-sm w-full bg-deepSlate text-white border border-slate-700 rounded-card p-4 transition-all duration-300 transform translate-y-2 opacity-0';
+      toast.innerHTML = `
+        <div class="flex items-start gap-3">
+          <span class="w-2 h-2 rounded-full bg-cyanMint mt-1.5 shrink-0"></span>
+          <div class="flex-1">
+            <div class="font-display font-bold text-xs text-white">${title}</div>
+            <div class="text-xs text-slate-300 mt-0.5 leading-relaxed">${message}</div>
+          </div>
+        </div>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3600);
+    }
+
+    // Switch Tabs inside the Interactive Product Mockup
+    function switchWorkspaceTab(tabName) {
+      const tabs = ['nexusui', 'copilot', 'nebula'];
+      tabs.forEach((t) => {
+        const panel = document.getElementById(`workspace-panel-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (!panel || !btn) return;
+
+        if (t === tabName) {
+          panel.classList.remove('hidden');
+          btn.classList.add('bg-electricCobalt', 'text-white');
+          btn.classList.remove('text-mistGray', 'hover:text-white');
+        } else {
+          panel.classList.add('hidden');
+          btn.classList.remove('bg-electricCobalt', 'text-white');
+          btn.classList.add('text-mistGray', 'hover:text-white');
+        }
+      });
+    }
+
+    // Scroll to Interactive Mockup and Open Copilot Console
+    function launchCommandFocus() {
+      const previewEl = document.getElementById('command-preview');
+      if (previewEl) {
+        previewEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      switchWorkspaceTab('copilot');
+      setTimeout(() => {
+        const input = document.getElementById('copilot-input');
+        if (input) input.focus();
+      }, 450);
+    }
+
+    // Simulated Sync Action in NexusUI Tab
+    function triggerQuickSync() {
+      showToast(
+        'Vanguard Core Synchronized',
+        'NexusUI state, Veloce Copilot context, and all 4 NebulaOS modules verified at 4.2ms latency.'
+      );
+    }
+
+    // Trigger Preset Command from NexusUI into Veloce Copilot
+    function runPresetCommand(commandText) {
+      switchWorkspaceTab('copilot');
+      executeCopilotPrompt(commandText);
+    }
+
+    // Inspect a NebulaOS Module directly in the Copilot Console
+    function inspectModuleInConsole(moduleName) {
+      launchCommandFocus();
+      executeCopilotPrompt(`Run diagnostic & state handshake on NebulaOS module: ${moduleName}`);
+    }
+
+    // Veloce Copilot Terminal Execution Engine
+    function handleCopilotSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('copilot-input');
+      if (!input) return;
+      const value = input.value.trim();
+      if (!value) return;
+      input.value = '';
+      executeCopilotPrompt(value);
+    }
+
+    function executeCopilotPrompt(promptText) {
+      const terminal = document.getElementById('copilot-terminal-output');
+      if (!terminal) return;
+
+      // Append user command line
+      const userLine = document.createElement('div');
+      userLine.className = 'text-white';
+      userLine.innerHTML = `<span class="text-cyanMint font-bold">ceo@nexus-x:~$</span> ${escapeHTML(promptText)}`;
+      terminal.appendChild(userLine);
+
+      // Determine contextual deterministic response
+      const lower = promptText.toLowerCase();
+      let steps = [];
+
+      if (lower.includes('safedisha') || lower.includes('security') || lower.includes('vault')) {
+        steps = [
+          '[Nexus-X Spine] Routing security directive to SafeDisha Dashboard & Identity Vault...',
+          '[SafeDisha Core] Scanned 14,820 telemetry events & API endpoints — 0 anomalies detected.',
+          '[Blockchain Vault] Cryptographic session hashes verified & sealed under E2E Zero-Knowledge policy.',
+        ];
+      } else if (lower.includes('futurenest') || lower.includes('iot') || lower.includes('studio')) {
+        steps = [
+          '[Nexus-X Spine] Dispatching environment profile to FutureNest Smart Home bridge...',
+          '[FutureNest IoT] Studio lighting tuned to 4800K focus spectrum; climate locked at 21.5°C.',
+          '[NexusUI] Deep-work timer & notification shield activated across unified workspace.',
+        ];
+      } else {
+        steps = [
+          '[Veloce Copilot] Decomposing objective across Nebula Agentic Core & NexusUI...',
+          '[Agentic Core] Generated structured assets, updated 6-Step Solopreneur pipeline & synced CRM.',
+          '[Vanguard Core] Execution complete. Zero external tabs opened; all artifacts saved in NexusUI.',
+        ];
+      }
+
+      steps.forEach((stepText, index) => {
+        setTimeout(() => {
+          const line = document.createElement('div');
+          line.className = index === steps.length - 1 ? 'text-emerald-400' : 'text-slate-300';
+          line.textContent = stepText;
+          terminal.appendChild(line);
+          terminal.scrollTop = terminal.scrollHeight;
+        }, (index + 1) * 280);
+      });
+
+      terminal.scrollTop = terminal.scrollHeight;
+    }
+
+    function clearCopilotConsole() {
+      const terminal = document.getElementById('copilot-terminal-output');
+      if (!terminal) return;
+      terminal.innerHTML = `
+        <div class="text-cyanMint">
+          [SYSTEM] Console buffer cleared. Vanguard Core — Nexus-X Spine ready for next command.
+        </div>
+      `;
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, (tag) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;',
+      }[tag]));
+    }
+
+    // 3-Tier Architecture Interactive Inspector
+    const architectureSpecs = {
+      1: {
+        badge: 'TIER 01 SPECIFICATION',
+        protocol: 'Protocol: gRPC + Zero-Copy Event Bus',
+        title: 'Vanguard Core — Nexus-X (Central Engine & Command Spine)',
+        desc: 'Acts as the single source of truth across your entire digital and physical operation. Every state mutation, user permission, AI prompt execution, and IoT sensor trigger passes through Nexus-X with deterministic auditability—eliminating duplicate logins and fragmented databases.',
+        m1: ['State Synchronization:', 'Real-time (<5ms)'],
+        m2: ['Identity Context:', 'Single Root Token'],
+        m3: ['Brand Consistency:', '100% Enforced'],
+      },
+      2: {
+        badge: 'TIER 02 SPECIFICATION',
+        protocol: 'Protocol: Reactive State Binding + Copilot AST',
+        title: 'NexusUI + Veloce Copilot (Interface & Real-Time Execution)',
+        desc: 'NexusUI renders every module through one cohesive, high-contrast visual language, while Veloce Copilot acts as your embedded AI execution partner—translating natural-language intent into verified cross-module actions without switching contexts.',
+        m1: ['UI Component System:', 'Unified NexusUI'],
+        m2: ['Copilot Latency:', 'Streaming Sub-Second'],
+        m3: ['Context Window:', 'Full Ecosystem Graph'],
+      },
+      3: {
+        badge: 'TIER 03 SPECIFICATION',
+        protocol: 'Protocol: Native Kernel Mounts (Zero Webhooks)',
+        title: 'NebulaOS Domain Modules (Specialized Execution Engines)',
+        desc: 'FutureNest Smart Home, SafeDisha Security, Nebula Agentic Core, and the Identity & Blockchain Vault run as first-class native modules inside Vanguard Core—sharing memory, permissions, and telemetry seamlessly.',
+        m1: ['Mounted Engines:', '4 Native Subsystems'],
+        m2: ['External Glue Needed:', 'Zero (0 Webhooks)'],
+        m3: ['Security Posture:', 'Vault-Sealed E2E'],
+      },
+    };
+
+    function selectArchitectureTier(tier) {
+      [1, 2, 3].forEach((id) => {
+        const card = document.getElementById(`arch-card-${id}`);
+        if (!card) return;
+        if (id === tier) {
+          card.classList.add('arch-node-active');
+        } else {
+          card.classList.remove('arch-node-active');
+        }
+      });
+
+      const spec = architectureSpecs[tier];
+      if (!spec) return;
+
+      document.getElementById('inspector-badge').textContent = spec.badge;
+      document.getElementById('inspector-protocol').textContent = spec.protocol;
+      document.getElementById('inspector-title').textContent = spec.title;
+      document.getElementById('inspector-desc').textContent = spec.desc;
+
+      document.getElementById('inspector-metric-1').innerHTML = `<span>${spec.m1[0]}</span><span class="text-cyanMint">${spec.m1[1]}</span>`;
+      document.getElementById('inspector-metric-2').innerHTML = `<span>${spec.m2[0]}</span><span class="text-cyanMint">${spec.m2[1]}</span>`;
+      document.getElementById('inspector-metric-3').innerHTML = `<span>${spec.m3[0]}</span><span class="text-cyanMint">${spec.m3[1]}</span>`;
+    }
+
+    // Pricing Billing Cycle Toggle
+    function setBillingCycle(cycle) {
+      const monthlyBtn = document.getElementById('billing-monthly');
+      const annualBtn = document.getElementById('billing-annual');
+      const priceDisplay = document.getElementById('pro-price-display');
+      const billingNote = document.getElementById('pro-billing-note');
+
+      if (cycle === 'annual') {
+        annualBtn.classList.add('bg-deepSlate', 'text-white');
+        annualBtn.classList.remove('text-coolCharcoal');
+        monthlyBtn.classList.remove('bg-deepSlate', 'text-white');
+        monthlyBtn.classList.add('text-coolCharcoal');
+        priceDisplay.textContent = '$39';
+        billingNote.textContent = 'Billed annually ($468/yr). Save $120 every year.';
+      } else {
+        monthlyBtn.classList.add('bg-deepSlate', 'text-white');
+        monthlyBtn.classList.remove('text-coolCharcoal');
+        annualBtn.classList.remove('bg-deepSlate', 'text-white');
+        annualBtn.classList.add('text-coolCharcoal');
+        priceDisplay.textContent = '$49';
+        billingNote.textContent = 'Billed monthly. Cancel or downgrade in one click.';
+      }
+    }
+
+    // Plan Selection Feedback
+    function selectPlan(planName) {
+      showToast(
+        `${planName} Selected`,
+        'Provisioning your unified Vanguard Core — Nexus-X workspace. Redirecting to Command Core...'
+      );
+      setTimeout(() => {
+        launchCommandFocus();
+      }, 900);
+    }
+  </script>
+</body>
+</html>
+```
+
